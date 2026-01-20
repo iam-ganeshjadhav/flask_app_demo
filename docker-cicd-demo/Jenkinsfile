@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone Repo') {
+            steps {
+                git 'https://github.com/iam-ganeshjadhav/flask_app_demo.git'
+            }
+        }
+
+        stage('Build App Image') {
+            steps {
+                sh 'docker build -t flask-cicd-app ./app'
+            }
+        }
+
+        stage('Run App Container') {
+            steps {
+                sh 'docker rm -f flask-app || true'
+                sh 'docker run -d -p 5000:5000 --name flask-app flask-cicd-app'
+            }
+        }
+    }
+}
+
